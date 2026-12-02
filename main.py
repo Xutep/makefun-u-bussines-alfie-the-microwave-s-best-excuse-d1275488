@@ -16,10 +16,22 @@ EXCUSE = (
 OUTPUT_PATH = "/output/entry.txt"
 
 
+def write_entry(path: str = OUTPUT_PATH) -> int:
+    """Write the excuse to ``path`` and return the bytes written.
+
+    The entry must stay exactly one line, so refuse to write if the
+    excuse ever gains a newline.
+    """
+    if "\n" in EXCUSE or "\r" in EXCUSE:
+        raise ValueError("excuse must be a single line")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        return handle.write(EXCUSE)
+
+
 def main() -> None:
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(EXCUSE)
+    written = write_entry()
+    print(f"wrote {written} bytes to {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
